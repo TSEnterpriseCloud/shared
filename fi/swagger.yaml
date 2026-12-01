@@ -7780,6 +7780,256 @@
         }
       }
     },
+    "/api/v1/{environment}/FI/GLEntryFI/ResidualCalculationEntry": {
+      "post": {
+        "tags": [
+          "GLEntryFI"
+        ],
+        "summary": "Balance a stage accounting entry detail row",
+        "description": "Balances the detail row CGU2_ID against the other rows of the stage entry CGU1_ID, writing CGU2_IMPTOTALE and CGU2_INDDAAV",
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization-scope",
+            "in": "header",
+            "description": "The environment where this operation will be executed. This must match with the environment in the url.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-workspace-Id",
+            "in": "header",
+            "description": "Workspace (environment + company) where this operation will be executed. When given, environment and company come from the workspace: 'authorization-scope', when given, must be the environment of the workspace (400), the company of the query string, when given, must be the company of the workspace (409), a workspace id in the url must be the same of the header (400). Unknown workspace: 404.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Company code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "Application user (mandatory if the WebApi user does not have any mapped application user)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Specifies the UI culture to be used for localization of messages.",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          },
+          {
+            "name": "Accept-Territory",
+            "in": "header",
+            "description": "Specifies the culture to be used for data formatting (numbers, dates, currencies). Default: Accept-Language or 'IT'",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Input parameters for calculation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResidualCalculationEntryParametersDTO"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/ResidualCalculationEntryParametersDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Result of the balancing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResidualCalculationEntryResultDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResidualCalculationEntryResultDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access"
+          },
+          "403": {
+            "description": "Forbidden access"
+          },
+          "409": {
+            "description": "In case of errors in the business logic: the content of the response contains the validation messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/{environment}/FI/GLEntryFI/AddDetailEntryStageRows": {
+      "post": {
+        "tags": [
+          "GLEntryFI"
+        ],
+        "summary": "Add detail rows to a stage accounting entry",
+        "description": "Adds one new detail row (CGU2) to the stage entry CGU1_ID for each item of the account list",
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization-scope",
+            "in": "header",
+            "description": "The environment where this operation will be executed. This must match with the environment in the url.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-workspace-Id",
+            "in": "header",
+            "description": "Workspace (environment + company) where this operation will be executed. When given, environment and company come from the workspace: 'authorization-scope', when given, must be the environment of the workspace (400), the company of the query string, when given, must be the company of the workspace (409), a workspace id in the url must be the same of the header (400). Unknown workspace: 404.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Company code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "Application user (mandatory if the WebApi user does not have any mapped application user)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Specifies the UI culture to be used for localization of messages.",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          },
+          {
+            "name": "Accept-Territory",
+            "in": "header",
+            "description": "Specifies the culture to be used for data formatting (numbers, dates, currencies). Default: Accept-Language or 'IT'",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Input parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDetailEntryStageRowsParametersDTO"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDetailEntryStageRowsParametersDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Result of the operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddDetailEntryStageRowsResultDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddDetailEntryStageRowsResultDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access"
+          },
+          "403": {
+            "description": "Forbidden access"
+          },
+          "409": {
+            "description": "In case of errors in the business logic: the content of the response contains the validation messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/{environment}/FI/GLEntryFI/CloseVatOnPayments": {
       "post": {
         "tags": [
@@ -25732,6 +25982,79 @@
         },
         "additionalProperties": false,
         "description": "CG19_ANADITTAESER - AccountingYearCO<br>Proprietà chiave:<ul><li><b>Anno</b></li><li><b>DittaCg18</b></li><li><b>ProgEser</b></li></ul>"
+      },
+      "AddDetailEntryStageRowsParametersDTO": {
+        "type": "object",
+        "properties": {
+          "accountingEntryStageID": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "accountList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddDetailEntryStageRowsParametersDTOItem"
+            },
+            "nullable": true
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Detail rows to add to a stage accounting entry (CGU2)"
+      },
+      "AddDetailEntryStageRowsParametersDTOItem": {
+        "type": "object",
+        "properties": {
+          "idAccount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idCustSuppl": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AddDetailEntryStageRowsResultDTO": {
+        "type": "object",
+        "properties": {
+          "executionResult": {
+            "type": "boolean"
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "AddressCO": {
         "type": "object",
@@ -49474,6 +49797,10 @@
             },
             "nullable": true
           },
+          "deleteReceivedInvoiceCheckResult": {
+            "type": "boolean",
+            "nullable": true
+          },
           "additionalData": {
             "type": "object",
             "additionalProperties": {},
@@ -59920,6 +60247,52 @@
           "contactTypeCode": {
             "type": "string",
             "nullable": true
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResidualCalculationEntryParametersDTO": {
+        "type": "object",
+        "properties": {
+          "accountingEntryStageID": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "detailEntryStageID": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResidualCalculationEntryResultDTO": {
+        "type": "object",
+        "properties": {
+          "imptotale": {
+            "type": "number",
+            "format": "double"
+          },
+          "indDaav": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totaleDare": {
+            "type": "number",
+            "format": "double"
+          },
+          "totaleAvere": {
+            "type": "number",
+            "format": "double"
           },
           "additionalData": {
             "type": "object",

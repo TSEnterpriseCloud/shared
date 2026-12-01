@@ -22021,6 +22021,24 @@
             }
           },
           {
+            "name": "InternalValue",
+            "in": "query",
+            "description": "InternalValue Mandatory to execute current action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ExternalValue",
+            "in": "query",
+            "description": "ExternalValue Mandatory to execute current action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "authorization-scope",
             "in": "header",
             "description": "The environment where this operation will be executed. This must match with the environment in the url.",
