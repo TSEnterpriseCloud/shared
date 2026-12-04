@@ -10443,6 +10443,11 @@
             "type": "string",
             "description": "PC03_CONTO - Codice conto"
           },
+          "accountCodeFormatted": {
+            "type": "string",
+            "description": "PC03_CONTOF - Conto",
+            "nullable": true
+          },
           "accountGroupCode": {
             "type": "number",
             "description": "PC03_CODICE_PC01 - Codice piano dei conti contabilità analitica",
