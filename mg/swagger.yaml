@@ -23186,6 +23186,12 @@
             "description": "MG22_MACROAREA_MG07 - Macroarea",
             "nullable": true
           },
+          "statoestCg07": {
+            "type": "number",
+            "description": "MG22_STATOEST_CG07 - Codice stato estero",
+            "format": "double",
+            "nullable": true
+          },
           "taxexemptionno": {
             "type": "string",
             "description": "MG22_TAXEXEMPTIONNO - Taxexemptionno",
