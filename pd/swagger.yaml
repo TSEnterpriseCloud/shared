@@ -12813,6 +12813,21 @@
               }
             }
           },
+          "202": {
+            "description": "The informations about the accepted job, when the elaboration mode is asynchronous",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusDTO"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Bad request parameters"
           },
@@ -12836,6 +12851,114 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/{environment}/PD/ProjectService/timesheetasyncresult/{id}": {
+      "get": {
+        "tags": [
+          "ProjectService"
+        ],
+        "summary": "Project timesheet progress async result",
+        "description": "Status and result of an asynchronous project timesheet progress elaboration",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization-scope",
+            "in": "header",
+            "description": "The environment where this operation will be executed. This must match with the environment in the url.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-workspace-Id",
+            "in": "header",
+            "description": "Workspace (environment + company) where this operation will be executed. When given, environment and company come from the workspace: 'authorization-scope', when given, must be the environment of the workspace (400), the company of the query string, when given, must be the company of the workspace (409), a workspace id in the url must be the same of the header (400). Unknown workspace: 404.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Company code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "Application user (mandatory if the WebApi user does not have any mapped application user)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Specifies the UI culture to be used for localization of messages.",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          },
+          {
+            "name": "Accept-Territory",
+            "in": "header",
+            "description": "Specifies the culture to be used for data formatting (numbers, dates, currencies). Default: Accept-Language or 'IT'",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status and result of the elaboration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectTimesheetAsyncResultDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectTimesheetAsyncResultDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The id is not a valid GUID"
+          },
+          "401": {
+            "description": "Unauthorized access"
+          },
+          "403": {
+            "description": "Forbidden access"
+          },
+          "404": {
+            "description": "The elaboration does not exist, is expired, or belongs to another operation or company"
           }
         }
       }
@@ -15900,6 +16023,38 @@
         "additionalProperties": false,
         "description": "PD25_COMMESSA - Commessa<br>Proprietà chiave:<ul><li><b>CodCommessa</b></li><li><b>CodSotcomm</b></li><li><b>DittaCg18</b></li></ul>"
       },
+      "JobStatusDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "additionalInfo": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "LocationWHDTO": {
         "required": [
           "codDepMg58",
@@ -17801,6 +17956,50 @@
         "additionalProperties": false,
         "description": "PD1E_STATIPROGETTI - Stato progetto<br>Proprietà chiave:<ul><li><b>Codice</b></li><li><b>DittaCg18</b></li></ul>"
       },
+      "ProjectTimesheetAsyncResultDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Asynchronous elaboration Id",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "integer",
+            "description": "Elaboration status<br><ul><li><i>0</i> - Running</li><li><i>1</i> - Error</li><li><i>2</i> - Ended</li><li><i>3</i> - Interrupt requested</li><li><i>4</i> - Interrupted</li><li><i>5</i> - Enqueued</li><li><i>6</i> - Aborted</li></ul>",
+            "format": "int32",
+            "x-enum-values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "x-default": 0
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message, if the elaboration ended with errors",
+            "nullable": true
+          },
+          "result": {
+            "$ref": "#/components/schemas/ProjectUpdatedTimesheetResultDTO"
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ProjectTimesheetPDDTO": {
         "required": [
           "activityCode",
@@ -17885,6 +18084,11 @@
         ],
         "type": "object",
         "properties": {
+          "isAsyncMode": {
+            "type": "boolean",
+            "description": "Elaboration mode (false = Sync / true = Async)",
+            "default": false
+          },
           "timesheetItems": {
             "type": "array",
             "items": {
