@@ -1079,8 +1079,15 @@
           "RuntimeScript"
         ],
         "summary": "Get available runtime script services",
-        "description": "Returns a list of all available runtime script services with their names and descriptions",
+        "description": "Returns a list of all available runtime script services with their names and descriptions. When contextName is given, only the services visible to that script context are returned.",
         "parameters": [
+          {
+            "name": "contextName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "environment",
             "in": "path",

@@ -25048,6 +25048,11 @@
             "type": "string",
             "description": "CG28_DESCR - Descrizione"
           },
+          "descrPrevVATCA2027": {
+            "type": "string",
+            "description": "CG28_DESCRPREV_VATCA2027 - DescrPrevVATCA2027",
+            "nullable": true
+          },
           "flgAgri": {
             "type": "number",
             "description": "CG28_FLGAGRI - Indicare se codice IVA utilizzato per agricoltura<br><ul><li><i>0</i> - No</li><li><i>1</i> - Si</li></ul>",

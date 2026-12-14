@@ -46145,6 +46145,11 @@
             "type": "integer",
             "format": "int32"
           },
+          "accountingEntryStageId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
           "anagblacklistCg16": {
             "type": "integer",
             "format": "int32",
@@ -65271,6 +65276,10 @@
             "type": "string",
             "nullable": true
           },
+          "descrPrevVATCA2027": {
+            "type": "string",
+            "nullable": true
+          },
           "flgAgri": {
             "type": "number",
             "format": "double"
@@ -65567,6 +65576,11 @@
             "minLength": 1,
             "type": "string",
             "description": "CG28_DESCR - Descrizione"
+          },
+          "descrPrevVATCA2027": {
+            "type": "string",
+            "description": "CG28_DESCRPREV_VATCA2027 - DescrPrevVATCA2027",
+            "nullable": true
           },
           "flgAgri": {
             "type": "number",
