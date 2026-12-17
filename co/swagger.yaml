@@ -41447,6 +41447,11 @@
             "description": "CG13_BANCA_CG12 - ABI-Banca",
             "format": "double"
           },
+          "codBicswift": {
+            "type": "string",
+            "description": "CG13_CODBICSWIFT - CodBicswift",
+            "nullable": true
+          },
           "codice": {
             "type": "number",
             "description": "CG13_CODCAB - CAB agenzia",
@@ -41466,6 +41471,16 @@
             "type": "string",
             "description": "CG13_PROV - Prov",
             "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "description": "CG13_INDSTATOSC - Status<br><ul><li><i>0</i> - Attiva</li><li><i>1</i> - Prossima apertura</li></ul>",
+            "format": "int32",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
           },
           "bankCO": {
             "$ref": "#/components/schemas/BankCODTO"
@@ -41896,6 +41911,17 @@
             "type": "string",
             "description": "CG12_DESCR - Descrizione",
             "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "description": "CG12_INDSTATOSC - Status<br><ul><li><i>0</i> - Attiva</li><li><i>1</i> - Modificata</li><li><i>2</i> - Chiusa</li></ul>",
+            "format": "int32",
+            "x-enum-values": [
+              0,
+              1,
+              2
+            ],
+            "x-default": 0
           },
           "additionalData": {
             "type": "object",

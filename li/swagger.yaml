@@ -4358,6 +4358,143 @@
         }
       }
     },
+    "/api/v1/{environment}/LI/PriceMacroCategSubCategDiscountClassLI/search": {
+      "post": {
+        "tags": [
+          "PriceMacroCategSubCategDiscountClassLI"
+        ],
+        "summary": "Search",
+        "description": "Search among object of type",
+        "parameters": [
+          {
+            "name": "loadEntireDomain",
+            "in": "query",
+            "description": "Specify 'loadEntireDomain=true' if you want all the aggregate",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ignoreCompanyPolicyFilter",
+            "in": "query",
+            "description": "Specify 'ignoreCompanyPolicyFilter=true' if you want ignore the company filter",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "getTotalCount",
+            "in": "query",
+            "description": "Specify 'gettotalcount=true' if you want the total number of elements",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization-scope",
+            "in": "header",
+            "description": "The environment where this operation will be executed. This must match with the environment in the url.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-workspace-Id",
+            "in": "header",
+            "description": "Workspace (environment + company) where this operation will be executed. When given, environment and company come from the workspace: 'authorization-scope', when given, must be the environment of the workspace (400), the company of the query string, when given, must be the company of the workspace (409), a workspace id in the url must be the same of the header (400). Unknown workspace: 404.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Company code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "Application user (mandatory if the WebApi user does not have any mapped application user)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Specifies the UI culture to be used for localization of messages.",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          },
+          {
+            "name": "Accept-Territory",
+            "in": "header",
+            "description": "Specifies the culture to be used for data formatting (numbers, dates, currencies). Default: Accept-Language or 'IT'",
+            "schema": {
+              "type": "string",
+              "default": "it-IT"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Search criteria to apply",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchDTO"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The list of object of type as result of search",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceMacroCategCategSubCategDiscountClassLIDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceMacroCategCategSubCategDiscountClassLIDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "If the search criteria is not supplied"
+          },
+          "401": {
+            "description": "Unauthorized access"
+          },
+          "403": {
+            "description": "Forbidden access"
+          }
+        }
+      }
+    },
     "/api/v1/{environment}/LI/PriceParametricLI/search": {
       "post": {
         "tags": [
@@ -8684,6 +8821,313 @@
         "additionalProperties": false,
         "description": "LI35_LISTARTCLIFOR - Articoli clienti/fornitori<br>Proprietà chiave:<ul><li><b>CompanyCode</b></li><li><b>CurrencyCode</b></li><li><b>CustomerSupplierCode</b></li><li><b>CustomerSupplierType</b></li><li><b>ItemCustomerSupplierCode</b></li><li><b>PriceListUseEffectiveFromType</b></li><li><b>ValidityEndDate</b></li><li><b>ValidityStartDate</b></li></ul>"
       },
+      "PriceMacroCategCategSubCategDiscountClassLIDTO": {
+        "required": [
+          "categoryCode",
+          "commissionAmount",
+          "commissionPercentage",
+          "companyCode",
+          "currencyCode",
+          "deltaPercentage",
+          "discount1Percentage",
+          "discount2Percentage",
+          "discount3Percentage",
+          "discount4Percentage",
+          "discount5Percentage",
+          "discount6Percentage",
+          "discountAmount",
+          "discountClassCode",
+          "macroCategoryCode",
+          "subCategoryCode",
+          "surchargeAmount",
+          "surchargePercentage1",
+          "surchargePercentage2",
+          "validityEndDate",
+          "validityStartDate"
+        ],
+        "type": "object",
+        "properties": {
+          "categoryCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "LI29_CATEG_MG11 - Codice Categoria"
+          },
+          "commissionAmount": {
+            "type": "number",
+            "description": "LI29_PROVIMP - Importo provvigioni",
+            "format": "double"
+          },
+          "commissionDiscountCode": {
+            "type": "string",
+            "description": "LI29_PROVVSC_PA10 - Cod. tab. provvigioni",
+            "nullable": true
+          },
+          "commissionPercentage": {
+            "type": "number",
+            "description": "LI29_PROVPER - % Provvigioni",
+            "format": "double"
+          },
+          "companyCode": {
+            "type": "number",
+            "description": "LI29_DITTA_CG18 - Ditta",
+            "format": "double"
+          },
+          "creationDate": {
+            "type": "string",
+            "description": "LI29_DATACREAZ - Data creazione",
+            "format": "date-time",
+            "nullable": true
+          },
+          "currencyCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "LI29_CODICE_CG08 - Codice valuta"
+          },
+          "deltaPercentage": {
+            "type": "number",
+            "description": "LI29_PERRICDELTA - % Ricarica/Delta",
+            "format": "double"
+          },
+          "discount1Percentage": {
+            "type": "number",
+            "description": "LI29_SC1PER - Sc. 1%",
+            "format": "double"
+          },
+          "discount2Percentage": {
+            "type": "number",
+            "description": "LI29_SC2PER - Sc. 2 %",
+            "format": "double"
+          },
+          "discount3Percentage": {
+            "type": "number",
+            "description": "LI29_SC3PER - Sc. 3 %",
+            "format": "double"
+          },
+          "discount4Percentage": {
+            "type": "number",
+            "description": "LI29_SC4PER - Sc. 4 %",
+            "format": "double"
+          },
+          "discount5Percentage": {
+            "type": "number",
+            "description": "LI29_SC5PER - Sc. 5 %",
+            "format": "double"
+          },
+          "discount6Percentage": {
+            "type": "number",
+            "description": "LI29_SC6PER - Sc. 6 %",
+            "format": "double"
+          },
+          "discountAmount": {
+            "type": "number",
+            "description": "LI29_SCIMP - Sc. importo",
+            "format": "double"
+          },
+          "discountClassCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "LI29_CODCLASC_MG63 - Codice classe di sconto"
+          },
+          "isChanged": {
+            "type": "number",
+            "description": "LI29_FLGVARIATO - flag mov. variato<br><ul><li><i>0</i> - No</li><li><i>1</i> - Si</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "isCommissionManagement": {
+            "type": "number",
+            "description": "LI29_FLGPROVV - Gestione provvigioni<br><ul><li><i>0</i> - No</li><li><i>1</i> - Si</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "isPriceListManagement": {
+            "type": "number",
+            "description": "LI29_FLGLIST - Gestione listino<br><ul><li><i>0</i> - No</li><li><i>1</i> - Si</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "isToBeConfirmed": {
+            "type": "integer",
+            "description": "LI29_FLGDACONF - Prezzo da confermare<br><ul><li><i>0</i> - No</li><li><i>1</i> - Si</li></ul>",
+            "format": "int32",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "macroCategoryCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "LI29_MACROCAT_MG10 - Codice Macrocategoria"
+          },
+          "notes": {
+            "type": "string",
+            "description": "LI29_NOTE - Note",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "description": "LI29_PREZZO - Prezzo",
+            "format": "double",
+            "nullable": true
+          },
+          "priceListNumber": {
+            "type": "number",
+            "description": "LI29_NUMLIST - Num. di listino anagr.",
+            "format": "double",
+            "nullable": true
+          },
+          "priceListType": {
+            "type": "number",
+            "description": "LI29_FLGUSODECOR - Tipo listino<br><ul><li><i>0</i> - In uso</li><li><i>1</i> - A decorrere</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "priceManagementType": {
+            "type": "number",
+            "description": "LI29_INDGESPREZZO - Indicatore modalità di gestione del prezzo<br><ul><li><i>0</i> - Accettazione manuale</li><li><i>1</i> - Da anagrafica articolo prezzo netto</li><li><i>2</i> - Da anagrafica articolo prezzo lordo</li><li><i>3</i> - Non gestito</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "x-default": 0
+          },
+          "printDate": {
+            "type": "string",
+            "description": "LI29_DATASTLIS - Data stampa del listino",
+            "format": "date-time",
+            "nullable": true
+          },
+          "printPage": {
+            "type": "number",
+            "description": "LI29_NUMPAGST - Numero di pagina del listino",
+            "format": "double",
+            "nullable": true
+          },
+          "rechargeType": {
+            "type": "number",
+            "description": "LI29_INDRICALPR - Tipo ric./delta<br><ul><li><i>0</i> - Automatica + manuale</li><li><i>1</i> - Solo manuale</li><li><i>2</i> - Solo automatica</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1,
+              2
+            ],
+            "x-default": 0
+          },
+          "roudingType": {
+            "type": "number",
+            "description": "LI29_INDARROT - Scaglione arrotondamento<br><ul><li><i>0</i> - Nessun arrotondam.</li><li><i>1</i> - Fisso</li><li><i>2</i> - Richiesta manuale</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1,
+              2
+            ],
+            "x-default": 0
+          },
+          "salePurchaseType": {
+            "type": "number",
+            "description": "LI29_FLGVENDACQ - Indicatore listino di vendita o di acquisto<br><ul><li><i>0</i> - Vendite</li><li><i>1</i> - Acquisti</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1
+            ],
+            "x-default": 0
+          },
+          "subCategoryCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "LI29_SOTTCAT_MG12 - Codice Sottocategoria"
+          },
+          "surchargeAmount": {
+            "type": "number",
+            "description": "LI29_MAGIMP - Importo magg.",
+            "format": "double"
+          },
+          "surchargePercentage1": {
+            "type": "number",
+            "description": "LI29_MAG1PER - Mag. 1 % ",
+            "format": "double"
+          },
+          "surchargePercentage2": {
+            "type": "number",
+            "description": "LI29_MAG2PER - Mag. 2 % ",
+            "format": "double"
+          },
+          "umType": {
+            "type": "number",
+            "description": "LI29_INDUM - Tipo U.M.<br><ul><li><i>1</i> - U.M. 1</li><li><i>2</i> - U.M. 2</li><li><i>3</i> - U.M. Cli/For</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              1,
+              2,
+              3
+            ],
+            "x-default": 1
+          },
+          "updateDate": {
+            "type": "string",
+            "description": "LI29_DATAULTAGG - Data ult. agg.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "validityEndDate": {
+            "type": "string",
+            "description": "LI29_DATAFINEVAL - Data fine validità",
+            "format": "date-time"
+          },
+          "validityStartDate": {
+            "type": "string",
+            "description": "LI29_DATAINIZIOVAL - Data di inizio validità",
+            "format": "date-time"
+          },
+          "variationType": {
+            "type": "number",
+            "description": "LI29_INDTIPOVAR - Tipo di variazione<br><ul><li><i>0</i> - Manuale</li><li><i>1</i> - Automatica</li><li><i>2</i> - da file esterno</li></ul>",
+            "format": "double",
+            "x-enum-values": [
+              0,
+              1,
+              2
+            ],
+            "x-default": 0
+          },
+          "additionalData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          },
+          "pluginData": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "LI29_LISTCLASCATE - Classi di sconto/Macrocategoria/Categoria/Sottocategoria<br>Proprietà chiave:<ul><li><b>CategoryCode</b></li><li><b>CompanyCode</b></li><li><b>CurrencyCode</b></li><li><b>DiscountClassCode</b></li><li><b>MacroCategoryCode</b></li><li><b>PriceListType</b></li><li><b>SalePurchaseType</b></li><li><b>SubCategoryCode</b></li><li><b>ValidityEndDate</b></li><li><b>ValidityStartDate</b></li></ul>"
+      },
       "PriceParametricLIDTO": {
         "required": [
           "indDimeRif",
@@ -11324,6 +11768,10 @@
     {
       "name": "PriceItemCustomerSupplierLI",
       "description": "Collection of services for price item Customer/Supplier"
+    },
+    {
+      "name": "PriceMacroCategSubCategDiscountClassLI",
+      "description": "Service for reading Macrocategory/Category/Subcategory discount classes"
     },
     {
       "name": "PriceParametricLI",
