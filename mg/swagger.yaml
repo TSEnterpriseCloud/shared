@@ -25050,7 +25050,7 @@
           },
           "descrPrevVATCA2027": {
             "type": "string",
-            "description": "CG28_DESCRPREV_VATCA2027 - DescrPrevVATCA2027",
+            "description": "CG28_DESCRPREV_VATCA2027 - Descrizione precedente al Testo Unico IVA 2027",
             "nullable": true
           },
           "flgAgri": {
